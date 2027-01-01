@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Aplikasi web progresif (PWA) dashboard Anggaran Hasil 2027 bagi FELDA Plantation Management Sdn. Bhd. (FPMSB) Wilayah Terengganu." />
+  <meta name="theme-color" content="#F25C05" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Hasil 2027" />
+
+  <title>Anggaran Hasil 2027 - FPMSB Wilayah Terengganu</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="./icons/favicon-64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Application Bar -->
+    <header class="topbar" role="banner">
+      <div class="brand-group">
+        <img
+          src="./icons/icon-192.png"
+          alt="Ikon Anggaran Hasil 2027"
+          class="brand-logo"
+          width="34"
+          height="34"
+        />
+        <div class="brand-text">
+          <h1 class="brand-title">Anggaran Hasil 2027</h1>
+          <div class="brand-sub">
+            <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+            <span id="status-text">FPMSB Wilayah Terengganu</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="topbar-actions" aria-label="Tindakan aplikasi">
+        <button
+          type="button"
+          class="install-btn"
+          id="btn-install"
+          aria-label="Pasang aplikasi ke peranti"
+        >
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3v12" />
+            <path d="m7 10 5 5 5-5" />
+            <path d="M5 20h14" />
+          </svg>
+          <span>Pasang</span>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-refresh"
+          title="Muat semula dashboard"
+          aria-label="Muat semula dashboard"
+        >
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+            <path d="M21 3v6h-6" />
+          </svg>
+          <span class="btn-label-desktop">Muat Semula</span>
+        </button>
+
+        <a
+          class="icon-btn"
+          id="btn-open-external"
+          href="https://script.google.com/macros/s/AKfycbxhzybH-dFBAnIGxDjN_jpTUmOk7WWGGnibDJM8ShHMNe7OaI6cuXUtxrhmtyrvi07sow/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Buka dalam tab baharu"
+          aria-label="Buka dashboard dalam tab baharu"
+        >
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h6v6" />
+            <path d="M10 14 21 3" />
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+          </svg>
+          <span class="btn-label-desktop">Buka Terus</span>
+        </a>
+
+        <button
+          type="button"
+          class="icon-btn"
+          id="btn-settings"
+          title="Tetapan & kod Apps Script"
+          aria-label="Buka tetapan dan panduan"
+        >
+          <svg class="btn-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z" />
+          </svg>
+        </button>
+      </nav>
+    </header>
+
+    <!-- One-time Apps Script Embed Helper Banner -->
+    <div class="notice-bar" id="embed-notice" role="status">
+      <div class="notice-copy">
+        <span>
+          Jika paparan di bawah kosong, aktifkan <code>ALLOWALL</code> dalam kod Apps Script anda atau buka terus.
+        </span>
+      </div>
+      <div class="notice-actions">
+        <button type="button" class="notice-chip notice-chip--primary" id="btn-show-code">
+          Lihat Kod 1-Baris
+        </button>
+        <a
+          class="notice-chip"
+          id="notice-open-link"
+          href="https://script.google.com/macros/s/AKfycbxhzybH-dFBAnIGxDjN_jpTUmOk7WWGGnibDJM8ShHMNe7OaI6cuXUtxrhmtyrvi07sow/exec"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Buka Terus
+        </a>
+        <button type="button" class="notice-close" id="btn-dismiss-notice" aria-label="Tutup pemberitahuan">
+          ×
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Dashboard Stage -->
+    <main class="stage" id="main-stage">
+      <iframe
+        id="dashboard-frame"
+        class="dashboard-frame"
+        title="Dashboard Anggaran Hasil 2027 - FPMSB Wilayah Terengganu"
+        allow="fullscreen; clipboard-write"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals"
+        referrerpolicy="no-referrer-when-downgrade"
+      ></iframe>
+
+      <!-- Loading Splash -->
+      <div class="loading-overlay" id="loading-overlay" aria-live="polite">
+        <div class="loading-logo-wrap">
+          <img src="./icons/icon-192.png" alt="" class="loading-logo" width="72" height="72" />
+        </div>
+        <div class="loading-title">Memuatkan Anggaran Hasil 2027…</div>
+        <div class="loading-sub">Menarik data langsung daripada Google Sheet</div>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-bar"></div>
+        </div>
+        <div class="loading-fallback-actions" id="loading-fallback-actions">
+          <a
+            class="btn btn--primary btn--sm"
+            id="loading-open-link"
+            href="https://script.google.com/macros/s/AKfycbxhzybH-dFBAnIGxDjN_jpTUmOk7WWGGnibDJM8ShHMNe7OaI6cuXUtxrhmtyrvi07sow/exec"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka Terus
+          </a>
+          <button type="button" class="btn btn--secondary btn--sm" id="btn-loading-settings">
+            Lihat Kod ALLOWALL
+          </button>
+        </div>
+      </div>
+
+      <!-- Direct Launch Mode Panel -->
+      <section class="state-panel" id="direct-panel" hidden aria-label="Mod buka terus">
+        <div class="state-card">
+          <img src="./icons/icon-192.png" alt="Logo FPMSB Hasil 2027" class="state-icon" width="72" height="72" />
+          <h2>Anggaran Hasil 2027</h2>
+          <p>
+            Mod <strong>Buka Terus</strong> aktif — sesuai jika anda belum mengaktifkan <code>ALLOWALL</code> pada Google Apps Script atau mahu kelancaran penuh skrin telefon.
+          </p>
+          <div class="state-meta-grid">
+            <div class="meta-tile">
+              <span class="meta-label">Sasaran</span>
+              <span class="meta-value">210,676 tan</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-label">Purata</span>
+              <span class="meta-value">16.93 tan/ha</span>
+            </div>
+            <div class="meta-tile">
+              <span class="meta-label">Projek</span>
+              <span class="meta-value">21 projek</span>
+            </div>
+          </div>
+          <div class="btn-stack">
+            <a
+              class="btn btn--primary"
+              id="direct-open-link"
+              href="https://script.google.com/macros/s/AKfycbxhzybH-dFBAnIGxDjN_jpTUmOk7WWGGnibDJM8ShHMNe7OaI6cuXUtxrhmtyrvi07sow/exec"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Buka Dashboard Langsung
+            </a>
+            <button type="button" class="btn btn--ghost" id="btn-switch-embed">
+              Tukar ke Mod Embed (Dalam Aplikasi)
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Offline Panel -->
+      <section class="state-panel" id="offline-panel" hidden aria-label="Tiada sambungan internet">
+        <div class="state-card">
+          <img src="./icons/icon-192.png" alt="Logo FPMSB Hasil 2027" class="state-icon" width="72" height="72" />
+          <h2>Tiada sambungan internet</h2>
+          <p>
+            Aplikasi ini telah dipasang dengan baik, tetapi data dashboard dibaca secara langsung daripada Google Sheet. Sambung semula ke internet untuk melihat angka terkini.
+          </p>
+          <div class="btn-stack">
+            <button type="button" class="btn btn--primary" id="btn-retry-online">
+              Cuba Semula
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings & Apps Script Setup Modal -->
+  <div class="backdrop" id="settings-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="settings-title">Tetapan Aplikasi &amp; Apps Script</h2>
+        <button type="button" class="modal-close" id="btn-close-settings" aria-label="Tutup tetapan">×</button>
+      </div>
+      <div class="modal-body">
+        <section class="modal-section">
+          <h3 class="section-heading">Mod Paparan</h3>
+          <p class="section-desc">
+            Pilih sama ada dashboard dimuatkan terus dalam aplikasi (<code>Embed</code>) atau dibuka dalam tab skrin penuh (<code>Buka Terus</code>).
+          </p>
+          <div class="segmented" role="group" aria-label="Pilihan mod paparan">
+            <button type="button" class="seg-btn" id="mode-embed-btn" data-mode="embed">
+              Mod Embed (Dalam App)
+            </button>
+            <button type="button" class="seg-btn" id="mode-direct-btn" data-mode="direct">
+              Mod Buka Terus
+            </button>
+          </div>
+        </section>
+
+        <section class="modal-section" id="apps-script-code-section">
+          <div class="code-toolbar">
+            <h3 class="section-heading">Kod Wajib Dalam Google Apps Script</h3>
+            <button type="button" class="btn btn--ghost btn--sm" id="btn-copy-code">
+              Salin Kod
+            </button>
+          </div>
+          <p class="section-desc">
+            Pada masa ini pautan Google Apps Script menghantar header <code>X-Frame-Options: SAMEORIGIN</code>. Tambah baris <code>setXFrameOptionsMode</code> di dalam fungsi <code>doGet(e)</code> supaya dashboard boleh dipaparkan dalam PWA:
+          </p>
+          <div class="code-card">
+            <pre id="gas-snippet">function doGet(e) {
+  return HtmlService.createHtmlOutputFromFile('Index')
+    .setTitle('Anggaran Hasil 2027 - FPMSB Wilayah Terengganu')
+    .addMetaTag('viewport', 'width=device-width, initial-scale=1, viewport-fit=cover')
+    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
+}</pre>
+          </div>
+          <p class="section-desc">
+            Selepas simpan, klik <strong>Deploy → Manage deployments → Edit (ikon pensel) → Version: New version → Deploy</strong>. Pautan <code>/exec</code> anda akan kekal sama.
+          </p>
+        </section>
+
+        <section class="modal-section">
+          <h3 class="section-heading">Pautan Google Apps Script</h3>
+          <div class="input-group">
+            <label for="gas-url-input" class="input-label">URL Deployment (/exec)</label>
+            <input
+              type="url"
+              id="gas-url-input"
+              class="input"
+              placeholder="https://script.google.com/macros/s/.../exec"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--primary btn--sm" id="btn-save-url">Simpan URL</button>
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-reset-url">Set Semula Asal</button>
+          </div>
+        </section>
+
+        <section class="modal-section">
+          <h3 class="section-heading">Status PWA</h3>
+          <div class="info-kv">
+            <span>Status Rangkaian</span>
+            <strong id="kv-network">Dalam talian</strong>
+          </div>
+          <div class="info-kv">
+            <span>Status Pemasangan</span>
+            <strong id="kv-install-state">Mod Browser</strong>
+          </div>
+          <div class="info-kv">
+            <span>Service Worker</span>
+            <strong id="kv-sw-state">Aktif</strong>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn btn--secondary btn--sm" id="btn-clear-cache">Kosongkan Cache PWA</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div class="backdrop" id="install-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="install-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="install-title">Pasang Aplikasi Anggaran Hasil 2027</h2>
+        <button type="button" class="modal-close" id="btn-close-install" aria-label="Tutup panduan pemasangan">×</button>
+      </div>
+      <div class="modal-body">
+        <section class="modal-section">
+          <p class="section-desc">
+            Pasang aplikasi ini terus ke skrin utama telefon atau komputer anda untuk akses pantas skrin penuh tanpa perlu mencari pautan.
+          </p>
+          <ul class="guide-list">
+            <li class="guide-item">
+              <span class="guide-badge">A</span>
+              <div>
+                <strong>Android (Chrome / Edge):</strong><br />
+                Tekan menu tiga titik (<strong>⋮</strong>) di penjuru atas, kemudian pilih <strong>Pasang apl</strong> atau <strong>Tambah ke skrin utama</strong>.
+              </div>
+            </li>
+            <li class="guide-item">
+              <span class="guide-badge">i</span>
+              <div>
+                <strong>iPhone / iPad (Safari):</strong><br />
+                Tekan ikon <strong>Kongsi (Share)</strong> di bahagian bawah Safari, tatal ke bawah dan pilih <strong>Tambah ke Skrin Utama (Add to Home Screen)</strong>.
+              </div>
+            </li>
+            <li class="guide-item">
+              <span class="guide-badge">D</span>
+              <div>
+                <strong>Desktop (Chrome / Edge):</strong><br />
+                Klik ikon <strong>Pasang</strong> pada bahagian kanan bar alamat browser untuk membuka aplikasi dalam tetingkap sendiri.
+              </div>
+            </li>
+          </ul>
+          <p class="section-desc">
+            <em>Nota: Pemasangan PWA memerlukan laman ini dihoskan melalui <strong>HTTPS</strong> (contoh: Netlify, GitHub Pages, atau Cloudflare Pages).</em>
+          </p>
+        </section>
+        <div class="btn-row">
+          <button type="button" class="btn btn--primary" id="btn-install-now-modal" hidden>
+            Pasang Sekarang
+          </button>
+          <button type="button" class="btn btn--secondary" id="btn-install-done">
+            Faham
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F25C05" />
+  <title>Tiada Sambungan - Anggaran Hasil 2027</title>
+  <link rel="icon" type="image/png" href="./icons/favicon-32.png" />
+  <style>
+    :root {
+      --brand: #F25C05;
+      --brand-dark: #C94800;
+      --bg: #FFF7F2;
+      --surface: #FFFFFF;
+      --text: #1F1916;
+      --muted: #6C5E56;
+      --border: #EFE1D8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(242, 92, 5, 0.12), transparent 42%),
+        radial-gradient(circle at 85% 90%, rgba(242, 92, 5, 0.08), transparent 45%),
+        var(--bg);
+      color: var(--text);
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 20px 50px -24px rgba(130, 48, 0, 0.25);
+    }
+    .icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      margin: 0 auto 20px;
+      box-shadow: 0 10px 24px -10px rgba(242, 92, 5, 0.55);
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    p {
+      font-size: 0.94rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--brand);
+      color: #fff;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 150ms ease, transform 120ms ease;
+    }
+    button:hover { background: var(--brand-dark); }
+    button:active { transform: scale(0.985); }
+    .meta {
+      margin-top: 16px;
+      font-size: 0.78rem;
+      color: #8B7B72;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./icons/icon-192.png" alt="Logo Anggaran Hasil 2027" class="icon" />
+    <h1>Tiada sambungan internet</h1>
+    <p>
+      Dashboard <strong>Anggaran Hasil 2027</strong> memerlukan sambungan internet untuk membaca data langsung daripada Google Sheet.
+      Sila semak rangkaian anda dan cuba semula.
+    </p>
+    <button type="button" onclick="window.location.href='./'">
+      Cuba Semula
+    </button>
+    <div class="meta">FPMSB Wilayah Terengganu</div>
+  </main>
+</body>
+</html>

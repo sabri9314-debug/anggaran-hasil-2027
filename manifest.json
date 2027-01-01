@@ -1,0 +1,63 @@
+{
+  "name": "Anggaran Hasil 2027 - FPMSB Wilayah Terengganu",
+  "short_name": "Hasil 2027",
+  "description": "Aplikasi dashboard Anggaran Hasil 2027 bagi FPMSB Wilayah Terengganu dengan data langsung daripada Google Sheet.",
+  "lang": "ms",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#FFF7F2",
+  "theme_color": "#F25C05",
+  "categories": ["business", "productivity", "finance"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Buka Dashboard Langsung",
+      "short_name": "Buka Terus",
+      "description": "Buka terus pautan Google Apps Script Anggaran Hasil 2027",
+      "url": "https://script.google.com/macros/s/AKfycbxhzybH-dFBAnIGxDjN_jpTUmOk7WWGGnibDJM8ShHMNe7OaI6cuXUtxrhmtyrvi07sow/exec",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Panduan Tetapan",
+      "short_name": "Tetapan",
+      "description": "Buka tetapan URL dan panduan pemasangan aplikasi",
+      "url": "./?panel=settings",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
